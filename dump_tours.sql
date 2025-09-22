@@ -1,4 +1,3 @@
-
 CREATE SCHEMA IF NOT EXISTS tourApp;
 USE tourApp;
 
@@ -11,6 +10,8 @@ CREATE TABLE IF NOT EXISTS tours (
   PRIMARY KEY (id)
 );
 
+
+
 CREATE TABLE IF NOT EXISTS tour_schedules (
   id SERIAL PRIMARY KEY,
   tour_id INTEGER NOT NULL,
@@ -18,6 +19,7 @@ CREATE TABLE IF NOT EXISTS tour_schedules (
   seats_available INT not null,
   CONSTRAINT  fk_schedule_tour FOREIGN KEY (tour_id) REFERENCES tours(id) ON DELETE CASCADE
 );
+
 
 CREATE TABLE IF NOT EXISTS reservations (
   id INT NOT NULL ,
